@@ -14,7 +14,7 @@
     color: #333;
   }
   .container {
-    max-width: 900px;
+    max-width: 1000px;
     margin: 0 auto;
     background: #fff;
     border-radius: 16px;
@@ -103,6 +103,18 @@
   .translation { color: #666; font-style: italic; font-size: 0.9rem; }
   .answer { color: #1a7f37; font-weight: 500; font-size: 0.95rem; }
   .answer-tr { color: #7a6a1a; font-style: italic; font-size: 0.9rem; }
+  .pronunciation {
+    color: #6a1b9a;
+    font-weight: 700;
+    font-size: 0.9rem;
+    font-family: 'Courier New', monospace;
+    background: #f3e5f5;
+    padding: 6px 10px;
+    border-radius: 6px;
+    display: inline-block;
+    margin-top: 4px;
+    border-left: 3px solid #764ba2;
+  }
 
   .option-tag {
     display: inline-block;
@@ -146,7 +158,7 @@
   </div>
 
   <div class="result-area" id="resultArea">
-    <div class="empty">Escribe un número y presiona buscar para ver la pregunta, respuesta y traducciones.</div>
+    <div class="empty">Escribe un número y presiona buscar para ver la pregunta, respuesta, pronunciación y traducciones.</div>
   </div>
 </div>
 
@@ -154,246 +166,316 @@
 const data = [
   {
     q: "If you mix red and blue, what color do you get?",
+    qpr: "if iu mix red and blu, uat color du iu guet?",
     qtr: "Si mezclas rojo y azul, ¿qué color obtienes?",
     a: "If you mix red and blue, you get purple.",
+    apr: "if iu mix red and blu, iu guet perpol",
     atr: "Si mezclas rojo y azul, obtienes morado.",
     extra: ["You get purple / violet. — Obtienes morado / violeta."]
   },
   {
     q: "What happens if you don't eat healthy?",
+    qpr: "uat japens if iu dont it jelzi?",
     qtr: "¿Qué pasa si no comes saludable?",
     a: "If you don't eat healthy, you can get sick and feel tired.",
+    apr: "if iu dont it jelzi, iu can guet sik and fil taird",
     atr: "Si no comes saludable, puedes enfermarte y sentirte cansado.",
     extra: ["You may have health problems. — Puedes tener problemas de salud.", "You gain weight and feel weak. — Subes de peso y te sientes débil."]
   },
   {
     q: "What will you do if it rains on the weekend?",
+    qpr: "uat uil iu du if it reins on de uikend?",
     qtr: "¿Qué harás si llueve el fin de semana?",
     a: "If it rains on the weekend, I will stay at home and watch movies.",
+    apr: "if it reins on de uikend, ai uil stei at jom and uach muviz",
     atr: "Si llueve el fin de semana, me quedaré en casa y veré películas.",
     extra: ["I will read a book. — Leeré un libro.", "I will play video games. — Jugaré videojuegos."]
   },
   {
     q: "If you find a wallet on the street, what will you do?",
+    qpr: "if iu faind a ualet on de strit, uat uil iu du?",
     qtr: "Si encuentras una billetera en la calle, ¿qué harás?",
     a: "If I find a wallet on the street, I will try to return it to its owner.",
+    apr: "if ai faind a ualet on de strit, ai uil trai tu ritorrn it tu its ouner",
     atr: "Si encuentro una billetera en la calle, intentaré devolvérsela a su dueño.",
     extra: ["I will take it to the police. — La llevaré a la policía.", "I will look for an ID inside. — Buscaré una identificación dentro."]
   },
   {
     q: "What would you do if you won the lottery?",
+    qpr: "uat uud iu du if iu uon de loteri?",
     qtr: "¿Qué harías si ganaras la lotería?",
     a: "If I won the lottery, I would travel around the world.",
+    apr: "if ai uon de loteri, ai uud travel araund de uorld",
     atr: "Si ganara la lotería, viajaría por todo el mundo.",
     extra: ["I would buy a house. — Compraría una casa.", "I would help my family. — Ayudaría a mi familia."]
   },
   {
     q: "If you were an animal, which animal would you be?",
+    qpr: "if iu uer an animal, uich animal uud iu bi?",
     qtr: "Si fueras un animal, ¿qué animal serías?",
     a: "If I were an animal, I would be an eagle.",
+    apr: "if ai uer an animal, ai uud bi an igol",
     atr: "Si fuera un animal, sería un águila.",
     extra: ["I would be a lion. — Sería un león.", "I would be a dolphin. — Sería un delfín."]
   },
   {
     q: "Would you have moved to another country if you had had the opportunity?",
+    qpr: "uud iu jav muvd tu anoder contri if iu jad jad di oportuniti?",
     qtr: "¿Te habrías mudado a otro país si hubieras tenido la oportunidad?",
     a: "Yes, I would have moved to another country if I had had the opportunity.",
+    apr: "ies, ai uud jav muvd tu anoder contri if ai jad jad di oportuniti",
     atr: "Sí, me habría mudado a otro país si hubiera tenido la oportunidad.",
     extra: ["No, I wouldn't have moved. — No, no me habría mudado."]
   },
   {
     q: "What movie would you have seen if you had gone to the cinema yesterday?",
+    qpr: "uat muvi uud iu jav sin if iu jad gon tu de cinema iesterdei?",
     qtr: "¿Qué película habrías visto si hubieras ido al cine ayer?",
     a: "If I had gone to the cinema yesterday, I would have seen a comedy.",
+    apr: "if ai jad gon tu de cinema iesterdei, ai uud jav sin a comedi",
     atr: "Si hubiera ido al cine ayer, habría visto una comedia.",
     extra: ["I would have seen an action movie. — Habría visto una película de acción."]
   },
   {
     q: "What happens if your couple gets angry?",
+    qpr: "uat japens if ior copol guets angri?",
     qtr: "¿Qué pasa si tu pareja se enoja?",
     a: "If my couple gets angry, we talk and try to solve the problem.",
+    apr: "if mai copol guets angri, ui tok and trai tu solv de problem",
     atr: "Si mi pareja se enoja, hablamos e intentamos resolver el problema.",
     extra: ["I give them space to calm down. — Les doy espacio para calmarse.", "We apologize and hug. — Nos disculpamos y nos abrazamos."]
   },
   {
     q: "Will you visit your family if you have vacation?",
+    qpr: "uil iu visit ior famili if iu jav veicashion?",
     qtr: "¿Visitarás a tu familia si tienes vacaciones?",
     a: "Yes, I will visit my family if I have vacation.",
+    apr: "ies, ai uil visit mai famili if ai jav veicashion",
     atr: "Sí, visitaré a mi familia si tengo vacaciones.",
     extra: ["No, I will stay home and rest. — No, me quedaré en casa y descansaré."]
   },
   {
     q: "Would you be happy if you became a millionaire?",
+    qpr: "uud iu bi japi if iu biqueim a milioner?",
     qtr: "¿Serías feliz si te convirtieras en millonario?",
     a: "Yes, I would be happy if I became a millionaire.",
+    apr: "ies, ai uud bi japi if ai biqueim a milioner",
     atr: "Sí, sería feliz si me convirtiera en millonario.",
     extra: ["Yes, but money isn't everything. — Sí, pero el dinero no lo es todo."]
   },
   {
     q: "If you passed the exam, would you invite the teacher to eat something special?",
+    qpr: "if iu past di egzam, uud iu invait de ticher tu it somzing speshal?",
     qtr: "Si aprobaras el examen, ¿invitarías al profesor a comer algo especial?",
     a: "Yes, if I passed the exam, I would invite the teacher to eat something special.",
+    apr: "ies, if ai past di egzam, ai uud invait de ticher tu it somzing speshal",
     atr: "Sí, si aprobara el examen, invitaría al profesor a comer algo especial.",
     extra: ["No, I would just thank them. — No, solo les daría las gracias."]
   },
   {
     q: "If you hadn't studied at CIAF, would your life have been different?",
+    qpr: "if iu jadnt stadid at CIAF, uud ior laif jav bin difrent?",
     qtr: "Si no hubieras estudiado en CIAF, ¿habría sido diferente tu vida?",
     a: "Yes, if I hadn't studied at CIAF, my life would have been different.",
+    apr: "ies, if ai jadnt stadid at CIAF, mai laif uud jav bin difrent",
     atr: "Sí, si no hubiera estudiado en CIAF, mi vida habría sido diferente.",
     extra: ["I would have worked earlier. — Habría trabajado antes.", "I wouldn't have met my friends. — No habría conocido a mis amigos."]
   },
   {
     q: "What happens if a person doesn't sleep for 24 hours?",
+    qpr: "uat japens if a person dasnt slip for tuenti-for auers?",
     qtr: "¿Qué pasa si una persona no duerme por 24 horas?",
     a: "If a person doesn't sleep for 24 hours, they feel very tired and can't concentrate.",
+    apr: "if a person dasnt slip for tuenti-for auers, dei fil veri taird and cant consentreit",
     atr: "Si una persona no duerme por 24 horas, se siente muy cansada y no puede concentrarse.",
     extra: ["They may have memory problems. — Pueden tener problemas de memoria.", "Their mood gets worse. — Su estado de ánimo empeora."]
   },
   {
     q: "If you didn't have to work, how would you spend your days?",
+    qpr: "if iu didnt jav tu uork, jau uud iu spend ior deis?",
     qtr: "Si no tuvieras que trabajar, ¿cómo pasarías tus días?",
     a: "If I didn't have to work, I would spend my days reading and traveling.",
+    apr: "if ai didnt jav tu uork, ai uud spend mai deis riding and traveling",
     atr: "Si no tuviera que trabajar, pasaría mis días leyendo y viajando.",
     extra: ["I would learn new languages. — Aprendería nuevos idiomas.", "I would relax at the beach. — Descansaría en la playa."]
   },
   {
     q: "Change into Passive Voice: María keeps the soda into the fridge.",
+    qpr: "cheinch intu pasiv vois: maria kips de soda intu de frij",
     qtr: "Cambia a voz pasiva: María guarda la gaseosa en el refrigerador.",
     a: "The soda is kept in the fridge by María.",
+    apr: "de soda is kept in de frij bai maria",
     atr: "La gaseosa es guardada en el refrigerador por María.",
     extra: []
   },
   {
     q: "Change into Passive Voice: They stole the car yesterday.",
+    qpr: "cheinch intu pasiv vois: dei stol de car iesterdei",
     qtr: "Cambia a voz pasiva: Ellos robaron el auto ayer.",
     a: "The car was stolen yesterday.",
+    apr: "de car uas stolen iesterdei",
     atr: "El auto fue robado ayer.",
     extra: ["The car was stolen by them yesterday. — El auto fue robado por ellos ayer."]
   },
   {
     q: "Change into Passive Voice: They are exploring new areas right now.",
+    qpr: "cheinch intu pasiv vois: dei ar explooring niu erias rait nau",
     qtr: "Cambia a voz pasiva: Ellos están explorando nuevas áreas ahora mismo.",
     a: "New areas are being explored right now.",
+    apr: "niu erias ar biing explord rait nau",
     atr: "Nuevas áreas están siendo exploradas ahora mismo.",
     extra: []
   },
   {
     q: "Change into Passive Voice: They were taking pictures yesterday morning.",
+    qpr: "cheinch intu pasiv vois: dei uer teiking picshors iesterdei morning",
     qtr: "Cambia a voz pasiva: Ellos estaban tomando fotos ayer por la mañana.",
     a: "Pictures were being taken yesterday morning.",
+    apr: "picshors uer biing teiken iesterdei morning",
     atr: "Fotos estaban siendo tomadas ayer por la mañana.",
     extra: []
   },
   {
     q: "Change into Passive Voice: Mathew and Maureen have drunk juice in the morning.",
+    qpr: "cheinch intu pasiv vois: matiu and morin jav dronk yus in de morning",
     qtr: "Cambia a voz pasiva: Mathew y Maureen han bebido jugo en la mañana.",
     a: "Juice has been drunk by Mathew and Maureen in the morning.",
+    apr: "yus jas bin dronk bai matiu and morin in de morning",
     atr: "Jugo ha sido bebido por Mathew y Maureen en la mañana.",
     extra: []
   },
   {
     q: "Change into Passive Voice: Mike will write a book next semester.",
+    qpr: "cheinch intu pasiv vois: maik uil rait a buk nekst semester",
     qtr: "Cambia a voz pasiva: Mike escribirá un libro el próximo semestre.",
     a: "A book will be written by Mike next semester.",
+    apr: "a buk uil bi riten bai maik nekst semester",
     atr: "Un libro será escrito por Mike el próximo semestre.",
     extra: []
   },
   {
     q: "Where did you use to live?",
+    qpr: "uer did iu ius tu liv?",
     qtr: "¿Dónde solías vivir?",
     a: "I used to live in Bogotá, Colombia.",
+    apr: "ai iust tu liv in bogota, colombia",
     atr: "Solía vivir en Bogotá, Colombia.",
     extra: ["(Puedes cambiar la ciudad/país por el tuyo). — (You can change the city/country to yours)."]
   },
   {
     q: "What did you use to do in your free time?",
+    qpr: "uat did iu ius tu du in ior fri taim?",
     qtr: "¿Qué solías hacer en tu tiempo libre?",
     a: "I used to play soccer in my free time.",
+    apr: "ai iust tu plei soker in mai fri taim",
     atr: "Solía jugar fútbol en mi tiempo libre.",
     extra: ["I used to read comics. — Solía leer cómics.", "I used to ride my bike. — Solía montar mi bicicleta."]
   },
   {
     q: "What didn't you use to do?",
+    qpr: "uat didnt iu ius tu du?",
     qtr: "¿Qué no solías hacer?",
     a: "I didn't use to watch TV every day.",
+    apr: "ai didnt ius tu uach tivi evri dei",
     atr: "No solía ver televisión todos los días.",
     extra: ["I didn't use to eat vegetables. — No solía comer verduras."]
   },
   {
     q: "Did you use to have a bike?",
+    qpr: "did iu ius tu jav a baik?",
     qtr: "¿Solías tener una bicicleta?",
     a: "Yes, I used to have a bike.",
+    apr: "ies, ai iust tu jav a baik",
     atr: "Sí, solía tener una bicicleta.",
     extra: ["No, I didn't use to have a bike. — No, no solía tener una bicicleta."]
   },
   {
     q: "Did you use to go to school by bus?",
+    qpr: "did iu ius tu go tu skul bai bas?",
     qtr: "¿Solías ir a la escuela en autobús?",
     a: "Yes, I used to go to school by bus.",
+    apr: "ies, ai iust tu go tu skul bai bas",
     atr: "Sí, solía ir a la escuela en autobús.",
     extra: ["No, I used to walk to school. — No, solía caminar a la escuela."]
   },
   {
     q: "Would you always visit your grandparents on Sundays?",
+    qpr: "uud iu olueis visit ior grandparents on sandeis?",
     qtr: "¿Siempre visitabas a tus abuelos los domingos?",
     a: "Yes, I would always visit my grandparents on Sundays.",
+    apr: "ies, ai uud olueis visit mai grandparents on sandeis",
     atr: "Sí, siempre visitaba a mis abuelos los domingos.",
     extra: ["Sometimes I would visit them. — A veces los visitaba."]
   },
   {
     q: "What would you do when it rained all day?",
+    qpr: "uat uud iu du uen it reind ol dei?",
     qtr: "¿Qué hacías cuando llovía todo el día?",
     a: "When it rained all day, I would stay inside and read.",
+    apr: "uen it reind ol dei, ai uud stei insaid and rid",
     atr: "Cuando llovía todo el día, me quedaba adentro y leía.",
     extra: ["I would play board games with my family. — Jugaba juegos de mesa con mi familia."]
   },
   {
     q: "Would your dad tell you stories before bed?",
+    qpr: "uud ior dad tel iu storis bifor bed?",
     qtr: "¿Tu papá te contaba historias antes de dormir?",
     a: "Yes, my dad would tell me stories before bed.",
+    apr: "ies, mai dad uud tel mi storis bifor bed",
     atr: "Sí, mi papá me contaba historias antes de dormir.",
     extra: ["No, my mom would tell me stories. — No, mi mamá me contaba historias."]
   },
   {
     q: "Are you used to the warm weather here?",
+    qpr: "ar iu iust tu de uorm uezer jir?",
     qtr: "¿Estás acostumbrado al clima cálido aquí?",
     a: "Yes, I am used to the warm weather here.",
+    apr: "ies, ai am iust tu de uorm uezer jir",
     atr: "Sí, estoy acostumbrado al clima cálido aquí.",
     extra: ["No, I am not used to it yet. — No, todavía no estoy acostumbrado."]
   },
   {
     q: "Is your couple used to waking up early for work?",
+    qpr: "is ior copol iust tu ueiking ap erli for uork?",
     qtr: "¿Tu pareja está acostumbrada a levantarse temprano para trabajar?",
     a: "Yes, my couple is used to waking up early for work.",
+    apr: "ies, mai copol is iust tu ueiking ap erli for uork",
     atr: "Sí, mi pareja está acostumbrada a levantarse temprano para trabajar.",
     extra: ["No, they prefer to sleep late. — No, prefiere dormir hasta tarde."]
   },
   {
     q: "Are your parents used to living with many family members?",
+    qpr: "ar ior perents iust tu living uit meni famili members?",
     qtr: "¿Tus padres están acostumbrados a vivir con muchos miembros de la familia?",
     a: "Yes, my parents are used to living with many family members.",
+    apr: "ies, mai perents ar iust tu living uit meni famili members",
     atr: "Sí, mis padres están acostumbrados a vivir con muchos miembros de la familia.",
     extra: ["No, they prefer a small family. — No, prefieren una familia pequeña."]
   },
   {
     q: "How long did it take you to get used to your new parents?",
+    qpr: "jau long did it teik iu tu guet iust tu ior niu perents?",
     qtr: "¿Cuánto tiempo te tomó acostumbrarte a tus nuevos padres?",
     a: "It took me a few months to get used to my new parents.",
+    apr: "it tuk mi a fiu months tu guet iust tu mai niu perents",
     atr: "Me tomó unos meses acostumbrarme a mis nuevos padres.",
     extra: ["It took me one year. — Me tomó un año."]
   },
   {
     q: "Are you getting used to driving in this city?",
+    qpr: "ar iu gueting iust tu draiving in dis citi?",
     qtr: "¿Te estás acostumbrando a conducir en esta ciudad?",
     a: "Yes, I am getting used to driving in this city.",
+    apr: "ies, ai am gueting iust tu draiving in dis citi",
     atr: "Sí, me estoy acostumbrando a conducir en esta ciudad.",
     extra: ["Slowly, but yes. — Lentamente, pero sí."]
   },
   {
     q: "Will you get used to drinking coffee without sugar?",
+    qpr: "uil iu guet iust tu drinking cofi uitaut shugar?",
     qtr: "¿Te acostumbrarás a tomar café sin azúcar?",
     a: "Yes, I will get used to drinking coffee without sugar.",
+    apr: "ies, ai uil guet iust tu drinking cofi uitaut shugar",
     atr: "Sí, me acostumbraré a tomar café sin azúcar.",
     extra: ["I don't think so. — No creo que sí."]
   }
@@ -417,11 +499,13 @@ function buildCard(item, index) {
       <div class="block">
         <div class="label">Pregunta</div>
         <div class="question">${item.q}</div>
+        <div class="pronunciation">🔊 ${item.qpr}</div>
         <div class="translation">${item.qtr}</div>
       </div>
       <div class="block">
         <div class="label">Respuesta</div>
         <div class="answer">${item.a}</div>
+        <div class="pronunciation">🔊 ${item.apr}</div>
         <div class="answer-tr">${item.atr}</div>
       </div>
       ${extraHtml}
@@ -458,7 +542,7 @@ function limpiar() {
   toggleBtn.classList.remove('active');
   toggleBtn.textContent = '📋 Ver todas';
   numInput.value = '';
-  resultArea.innerHTML = '<div class="empty">Escribe un número y presiona buscar para ver la pregunta, respuesta y traducciones.</div>';
+  resultArea.innerHTML = '<div class="empty">Escribe un número y presiona buscar para ver la pregunta, respuesta, pronunciación y traducciones.</div>';
   numInput.focus();
 }
 
